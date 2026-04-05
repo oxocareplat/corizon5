@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Corizon Cleaner</title>
+
+<style>
+body {
+    margin: 0;
+    background: #050505;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* PHONE FRAME */
+.phone {
+    width: 360px;
+    height: 640px;
+    background: #0a0a0a;
+    border-radius: 25px;
+    box-shadow: 0 0 40px #ff0000;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* HEADER */
+.header {
+    padding: 15px;
+    text-align: center;
+    font-size: 18px;
+    color: white;
+    text-shadow: 0 0 10px red;
+}
+
+/* CONTENT */
+.screen {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* INPUTS */
+input {
+    width: 80%;
+    padding: 12px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 8px;
+    background: #111;
+    color: white;
+    box-shadow: 0 0 10px red;
+}
+
+/* BUTTONS */
+button {
+    padding: 12px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 8px;
+    background: red;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 0 15px red;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    box-shadow: 0 0 30px red;
+}
+
+/* ORB */
+.orb {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ff1a1a, #330000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 26px;
+    box-shadow: 0 0 50px red, inset 0 0 30px red;
+    margin-top: 20px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 30px red, inset 0 0 20px red; }
+    50% { box-shadow: 0 0 60px red, inset 0 0 40px red; }
+    100% { box-shadow: 0 0 30px red, inset 0 0 20px red; }
+}
+
+.hidden {
+    display: none;
+}
+
+.status {
+    margin-top: 15px;
+    color: #ff4d4d;
+    text-shadow: 0 0 10px red;
+}
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+
+    <!-- LOGIN -->
+    <div id="auth" class="screen">
+        <div class="header">Corizon Cleaner</div>
+        <input type="text" placeholder="Username">
+        <input type="password" placeholder="Password">
+        <button onclick="enterApp()">Sign In</button>
+        <button onclick="enterApp()">Create Account</button>
+    </div>
+
+    <!-- APP -->
+    <div id="app" class="screen hidden">
+        <div class="header">Corizon Cleaner</div>
+
+        <button onclick="generateNumber()">Clean This PC</button>
+
+        <div id="orb" class="orb hidden">
+            <span id="amount">0</span>
+        </div>
+
+        <button id="cleanBtn" class="hidden" onclick="cleanNow()">Clean Now</button>
+
+        <div id="status" class="status"></div>
+    </div>
+
+</div>
+
+<script>
+let currentAmount = 0;
+
+function enterApp() {
+    document.getElementById("auth").classList.add("hidden");
+    document.getElementById("app").classList.remove("hidden");
+}
+
+function generateNumber() {
+    currentAmount = Math.floor(Math.random() * (10000 - 100 + 1)) + 100;
+
+    document.getElementById("orb").classList.remove("hidden");
+    document.getElementById("cleanBtn").classList.remove("hidden");
+    document.getElementById("status").innerText = "";
+
+    document.getElementById("amount").innerText = currentAmount;
+}
+
+function cleanNow() {
+    let start = currentAmount;
+    let duration = 5000;
+    let startTime = null;
+
+    function animate(timestamp) {
+        if (!startTime) startTime = timestamp;
+
+        let progress = timestamp - startTime;
+        let percent = Math.min(progress / duration, 1);
+
+        let value = Math.floor(start * (1 - percent));
+        document.getElementById("amount").innerText = value;
+
+        if (percent < 1) {
+            requestAnimationFrame(animate);
+        } else {
+            document.getElementById("amount").innerText = 0;
+            document.getElementById("status").innerText = "Successfully cleaned.";
+        }
+    }
+
+    requestAnimationFrame(animate);
+}
+</script>
+
+</body>
+</html>
